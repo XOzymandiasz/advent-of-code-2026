@@ -8,7 +8,7 @@ Browse the [official puzzle calendar](https://adventofcode.com/2026).
 
 | Day | Puzzle | Rust |
 | --- | --- | --- |
-| 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Starter code](1_DustyShed/rust/) |
+| 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Parts 1 and 2](1_DustyShed/README.md) |
 
 ## Rust template
 
