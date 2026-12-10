@@ -16,8 +16,8 @@ use rust::Solution;
 #[case::puzzle_input(include_str!("input.txt"), 411)]
 fn count_squares(#[case] input: &str, #[case] expected: i32) {
     let map: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
-    let solution = Solution::new(map);
-    assert_eq!(solution.count_squares(), expected);
+    assert_eq!(Solution::new(map.clone()).count_squares(), expected);
+    assert_eq!(Solution::new(map).faster_count_squares(), expected);
 }
 
 #[rstest]
@@ -35,8 +35,8 @@ fn count_squares(#[case] input: &str, #[case] expected: i32) {
 #[case::rectangle(".#.#.\n.....\n.....\n.....\n.#.#.", 0)]
 #[case::single_tree("#..\n...\n...", 0)]
 #[case::puzzle_input(include_str!("input.txt"), 2730)]
-fn test_implementation(#[case] input: &str, #[case] expected: i32) {
+fn count_rotated_squares(#[case] input: &str, #[case] expected: i32) {
     let map: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
-    let solution = Solution::new(map);
-    assert_eq!(solution.count_rotated_squares(), expected);
+    assert_eq!(Solution::new(map.clone()).count_rotated_squares(), expected);
+    assert_eq!(Solution::new(map).faster_count_rotated_squares(), expected);
 }

@@ -13,6 +13,35 @@ impl Solution {
         }
     }
 
+    pub fn faster_count_squares(mut self) -> i32 {
+        let trees = self.tree_positions();
+        for (index, &(y1, x1)) in trees.iter().enumerate() {
+            for &(y2, x2) in &trees[index + 1..] {
+                if y1 < y2
+                    && x1 < x2
+                    && y2 - y1 == x2 - x1
+                    && self.map[y1][x2] == TREE
+                    && self.map[y2][x1] == TREE
+                {
+                    self.number_of_squares += 1;
+                }
+            }
+        }
+        self.number_of_squares
+    }
+
+    pub fn faster_count_rotated_squares(mut self) -> i32 {
+        let trees = self.tree_positions();
+        for (index, &(y1, x1)) in trees.iter().enumerate() {
+            for &(y2, x2) in &trees[index + 1..] {
+                if self.is_square_diagonal(x1, y1, x2, y2) {
+                    self.number_of_squares += 1;
+                }
+            }
+        }
+        self.number_of_squares / 2
+    }
+
     pub fn count_rotated_squares(mut self) -> i32 {
         for (y, row) in self.map.iter().enumerate() {
             self.number_of_squares += self.search_diagonals_through_the_row(row, y);
@@ -25,6 +54,18 @@ impl Solution {
             self.number_of_squares += self.search_squares_through_the_row(&row, y);
         }
         return self.number_of_squares;
+    }
+
+    fn tree_positions(&self) -> Vec<(usize, usize)> {
+        let mut trees = Vec::new();
+        for (y, row) in self.map.iter().enumerate() {
+            for (x, &field) in row.iter().enumerate() {
+                if field == TREE {
+                    trees.push((y, x));
+                }
+            }
+        }
+        trees
     }
 
     fn search_diagonals_through_the_row(&self, row: &[char], y: usize) -> i32 {
