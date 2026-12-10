@@ -9,6 +9,7 @@ Browse the [official puzzle calendar](https://adventofcode.com/2026).
 | Day | Puzzle | Rust |
 | --- | --- | --- |
 | 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Parts 1 and 2](1_DustyShed/README.md) |
+| 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Parts 1 and 2](2_FulminatingFarmland/README.md) |
 
 ## Rust template
 
